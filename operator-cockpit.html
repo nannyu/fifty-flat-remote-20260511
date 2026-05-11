@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>50 Flat Remote Operator Cockpit</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23206f85'/%3E%3Cpath d='M18 34h28M18 24h28M18 44h18' stroke='%23fbfcf7' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --ink: #151819;
+        --paper: #f2f4ef;
+        --muted: #5e6461;
+        --line: rgba(21, 24, 25, 0.16);
+        --accent: #206f85;
+        --dark: #151819;
+        --white: #fbfcf7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      header {
+        padding: 36px clamp(18px, 5vw, 64px);
+        background: var(--dark);
+        color: var(--white);
+      }
+
+      h1 {
+        max-width: 820px;
+        margin: 0;
+        font-size: clamp(2.6rem, 7vw, 6.5rem);
+        line-height: 0.9;
+      }
+
+      header p {
+        max-width: 680px;
+        margin: 18px 0 0;
+        color: rgba(251, 252, 247, 0.72);
+        font-size: 1.1rem;
+        line-height: 1.55;
+      }
+
+      main {
+        padding: clamp(26px, 5vw, 64px);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      section {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.4rem;
+      }
+
+      p,
+      li {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 190px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fffef9;
+        color: var(--ink);
+        font: inherit;
+        line-height: 1.45;
+      }
+
+      button {
+        min-height: 42px;
+        margin-top: 10px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--accent);
+        color: var(--white);
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .status {
+        min-height: 22px;
+        margin-left: 10px;
+        color: var(--accent);
+        font-weight: 800;
+      }
+
+      .wide {
+        grid-column: 1 / -1;
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Close one $50 online order.</h1>
+      <p>
+        Run the loop from lead to payment to delivery. Payment and outbound
+        posting still require an authorized account, but every message and
+        handoff is ready here.
+      </p>
+    </header>
+
+    <main class="grid">
+      <section>
+        <h2>1. Public Offer</h2>
+        <textarea id="offer">$50 flat online cleanup slot today.
+
+I can help with one focused remote deliverable: resume or LinkedIn polish, PDF/spreadsheet cleanup, AI prompt pack, email templates, or a product/listing rewrite.
+
+DM the file or link, the goal, and your deadline. I will confirm scope before accepting.</textarea>
+        <button data-copy="offer">Copy offer</button><span class="status"></span>
+      </section>
+
+      <section>
+        <h2>2. Qualify Lead</h2>
+        <textarea id="qualify">Thanks. A few quick details so I can confirm scope:
+
+1. What file or link should I work from?
+2. What outcome do you want?
+3. Who is the audience?
+4. What is the deadline?
+5. What format should I deliver?
+6. Is $50 for one deliverable plus one light revision okay?</textarea>
+        <button data-copy="qualify">Copy qualifier</button><span class="status"></span>
+      </section>
+
+      <section>
+        <h2>3. Request Payment</h2>
+        <textarea id="payment">Great. To start, please send $50 here: [payment link or platform invoice].
+
+Once payment is confirmed, I will deliver:
+1. The cleaned-up file or copy
+2. A short summary of what changed
+3. One light revision if needed
+
+Delivery target: [time].</textarea>
+        <button data-copy="payment">Copy payment request</button><span class="status"></span>
+      </section>
+
+      <section>
+        <h2>4. Deliver Work</h2>
+        <textarea id="deliver">Delivered here: [link/file]
+
+I cleaned up [brief summary]. The main changes were:
+1. [change]
+2. [change]
+3. [change]
+
+One light revision is included. Send any small adjustment notes in one message.</textarea>
+        <button data-copy="deliver">Copy delivery note</button><span class="status"></span>
+      </section>
+
+      <section>
+        <h2>5. Ask For Testimonial</h2>
+        <textarea id="testimonial">Glad this is useful. If the revision looks good, would you be open to sending one sentence I can use as a testimonial?
+
+Something simple is perfect: "What changed, and why it helped."</textarea>
+        <button data-copy="testimonial">Copy testimonial ask</button><span class="status"></span>
+      </section>
+
+      <section>
+        <h2>6. Decline Bad Fit</h2>
+        <textarea id="decline">Thanks for asking. I am going to pass because this is outside the scope of a $50 remote cleanup deliverable.
+
+Best fit for me is one specific file, page, workflow, or short copy asset with a clear outcome.</textarea>
+        <button data-copy="decline">Copy decline</button><span class="status"></span>
+      </section>
+
+      <section class="wide">
+        <h2>Operating Checklist</h2>
+        <ul>
+          <li>Post the public offer in 2 to 3 appropriate channels.</li>
+          <li>Reply only to leads with a file, goal, audience, and deadline.</li>
+          <li>Request payment before starting work.</li>
+          <li>Deliver one file or link plus a short change summary.</li>
+          <li>Update <code>crm.csv</code> after every conversation.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      document.querySelectorAll("button[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const target = document.getElementById(button.dataset.copy);
+          const status = button.nextElementSibling;
+          await navigator.clipboard.writeText(target.value);
+          status.textContent = "Copied";
+          setTimeout(() => {
+            status.textContent = "";
+          }, 1400);
+        });
+      });
+    </script>
+  </body>
+</html>
